@@ -33,6 +33,13 @@ class MazeSurface:
 
 
     def get_cell(self, center: tuple[float, float], direction: Directions, speed: float) -> Cell | None:
+## function fe wesst function ya dinek hhhhhhh
+###############################################################################
+# had function katred lina Cell object ola None
+# chno lhadaf mnha ??
+# okey
+# lhadaf mnha howa 
+###############################################################################
         def calculate_col_row(center_pos: float):
             spacing = self.cell_size - self.cell_size / WALL_THICKNESS_RATIO
             return (center_pos - (self.cell_size / 2)) / spacing
@@ -100,6 +107,9 @@ class MazeSurface:
                         x=x,
                         y=y,
                         top_wall=bits[3] == "1",
+                        #ok had l3iba mrigla makantch fe rassi
+                        #ila kan bits[3] == "1" top_wall = True
+                        #else top_wall = False
                         bottom_wall=bits[1] == "1",
                         left_wall=bits[0] == "1",
                         right_wall=bits[2] == "1",
@@ -116,36 +126,69 @@ class MazeSurface:
         return maze_cells
 
     def get_center_playable_cell(self) -> tuple:
+#db had l function chno kadir??
         rows = len(self.maze_cells)
         columns = len(self.maze_cells[0])
-
+#jbedna tol o l3ard dyalha ok
         center_y = (rows - 1) / 2
         center_x = (columns - 1) / 2
+#jbedna center
 
+#db lhadaf mn simia dyal function hia njebdo playable,
+#bayna 
+#lokan ana li bghit nfok had lmochkil 
+#ghadi n9aleb 3la center , check ila kan playable
+#kifach ghadi t checki 
+#khassni nssere7 fe maze mn satrt fe ga3 le itijahat o li wessel liha
+#n7ededha bila raha playable
+#moraha nchof wach center playable
+#ila kan la 
+#ghadi n3awed nssere7 be bfs 
+#7eta nel9a a9rab playable cell
+#fach nl9aha n7ebess
+#okey kifach nadir 7el had mochkil ??
         playable_cells: list[tuple[float, Cell]] = []
-
+#sayb list dyal tupules
+#le float lach sale7 ??
         for row_index, row in enumerate(self.maze_cells):
+#hna kayloopi 3la maze cells
             for col_index, cell in enumerate(row):
-
                 # A cell is closed if all four walls exist
                 if not (
+#hna galia bila cell closed ila kolchi messdod mtafe9
+#but lblan maki3inich bila chi cell la kant m7lol fiha 7it wa7ed 
+#raha playable, i9eder ikono 2 cells ola kter messdodin 3la b3diathom
+#la imposible 7it maze generate be DFS
+#so this condition is enough
                     cell.top_wall and
                     cell.right_wall and
                     cell.bottom_wall and
                     cell.left_wall
                 ):
+#ila kant ghir we7da fihom m7lola ghadi tweli conditon True
                     distance = (
                         abs(row_index - center_y) +
                         abs(col_index - center_x)
                     )
 
                     playable_cells.append((distance, cell))
-
+#okey hna jme3 ga3 playable_cells
         if not playable_cells:
             return (0, 0, Directions.RIGHT, None)
-
+#hadi lach sal7a chno kat3ni 0 lewela o tania , 3lach right o 3lach None
         center = min(playable_cells, key=lambda item: item[0])[1]
+#7ma9tini a sa7bi hhhhhhhhhhhhhhhhhhhhh
+#chno kadir had min be lambda
+#wait
+#fhmet m9awwed 
+#db playable_cells kikhezen fihom distance o cell
+#fhmt
+#jib lia minimum , lambda kat7eded ina min bach t3ber
+#so 3ber be distance, min ghadi tred lina tuple
+#tuple ghadi nakhedo cell object dyalo
+
         center.gum = False
+#hna kay7eyed center gum bayna
         if not center.top_wall:
             direction = Directions.UP
         elif not center.bottom_wall:

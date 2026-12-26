@@ -1,6 +1,7 @@
 import copy
 import pygame
 from mazegenerator import MazeGenerator
+from src.pacman.tabs.game_tab import maze
 from src.pacman.variables.ghost import BlueGhost, PinkGhost, RedGhost, YellowGhost
 from src.pacman.variables.pacman import Pacman
 from src.parse_validate_data.data_container import Data
@@ -27,6 +28,10 @@ class GameTab:
         self.maze_grid = self.generate_maze(
             self.level_columns, self.level_rows, data.seed
         )
+        # for r in self.maze_grid:
+        #     print(r)
+        # print(self.level_columns)
+        # print(self.level_rows)
         self.bottom_banner_height = self.tab_height / 20
         cell_size_by_width = self.tab_width / self.level_columns
         cell_size_by_height = (
@@ -69,6 +74,17 @@ class GameTab:
             x = self.maze.get_center_playable_cell()[0],
             y = self.maze.get_center_playable_cell()[1],
             direction=self.maze.get_center_playable_cell()[2],
+            #had direction li 7etiti hnaya dyalach ??
+            #7it db maze.get_center_playable_cell makatredch class dyal Direction?
+            #achno kayred
+
+            #salit l9raya dyalha but ila a sat mal9atch center , inposible
+            #so makayn lach n handliwha
+
+            #fhmet direction chno kay3ni biha
+            #direction hia fin ghadi ichof pacman
+            #so 3la ina assass ghadi tkhetar tsswira
+
             cell_size=self.cell_size,
             maze=self.maze,
             reached_cell=self.maze.get_center_playable_cell()[3]
@@ -114,7 +130,7 @@ class GameTab:
         self.pause_time = 0
         self.game_over = False
         self.level_won_pause = False
-        self.cheat_mode = True
+        self.cheat_mode = False
 
     def generate_maze(
         self, level_columns: int, level_rows: int, seed: int

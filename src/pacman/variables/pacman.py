@@ -31,6 +31,7 @@ class Pacman:
             "center": self.center,
             "reached_cell": reached_cell,
         }
+#db sp
 
 
     def respawn(self):
@@ -47,14 +48,39 @@ class Pacman:
 
 
     def move_forward(self, dt: float):
+# mgam7a a s7aybi had move_forward hhhhhhhhhhhhhh
+###############################################################################
+# b3da mn smia katban bila hia li kat7erek pacman
+# so lblan machi hia ghir kat2pdati values dyal pacman
+# so fach ghadi tji function dyal draw ghadi tb3o nichan
+# blaaan
+# so chno lfilm ??
+# so2al howa :
+# 3lach katkhedem be dt ? dt meretabta be lwa9t ?
+# 3lach ghatkhedemha bach dir position ?
+#ok ghaliban ghadi ikon dar chi constant li hia bach kayt7erek fe ga3 le 2a7wal
+#o hia mertabta be dt ?
+# i do not know khassni n9ra hadchi li lte7et 
+###############################################################################
         # if not self.started:
         #     self.started = True
         reached_cell = self.maze.get_cell(self.center, self.direction, self.speed * dt)
+###############################################################################
+# reached_cell lach sal7a ?
+# hia fin rak db ola fin baghi tmchi ?
+#fin rak db
+# get cell chno kadir ??
+
+###############################################################################
         if not self.moving:
             return
         if not reached_cell:
             # self.moving = False
             # return
+
+## chno hia match hhhhhhhhhhhh achawa hada hhhhhh
+## imkn b7al switch fe C
+## tl3at lih fe rasso if else hhhh
             match self.direction:
                 case Directions.UP:
                     self.y -= self.speed * dt
@@ -144,8 +170,25 @@ class Pacman:
                 ]
 
     def update_animation(self, dt):
+# hadi katupdati animation_time dyal pacman ? ola dyal kolchi ?
+# la hadi khassa ghir be pac man , 
+#mohim kat updati lina pacman dyalna be dt 
+# dt hia che7al mn milisecound clock tssenant since last time i think?
+# so lblan howa updati lina dt
+#3lach ghadi n7tajo animation_time ? 3lach khassna nb9aw n7esseboh?
+#wach 3ndo chi 3ala9a m3a game ? wach pacman howa li khass i7esseb lina
+#che7al dyal lwe9t o 7na kanle3bo ? i think yes , 7it galo lina ila fatet
+#90 secounds khass t7ebess l7afela o hadchi li kanden 3lach howa kay7essebha
+#hna
         self.animation_time += dt
         if self.animation_time >= 100:
+#la imkn animation_time ma3ndha 3ala9a be dakchi li gult gubila
+#animation_time kay7essebha bach idir animation dyal packman , i7el femo o 
+#issedo , d'accord lets test it
+#b7la ila db katgol lih kola 100 milisecound sed ola 7el fomok
+#alor ila n9esstha mn 100 dert liha 50 khass ib9a i7el femo o issedo bzerba
+#ok blan
+#yes exactly hadchi li kaytra hna
             self.animation_time = 0
             self.open_mouth = not self.open_mouth
 

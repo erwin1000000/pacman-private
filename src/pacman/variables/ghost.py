@@ -83,6 +83,8 @@ class Ghost(ABC):
         pass
 
     def update_edibality(self, dt):
+#ok had function mertabta ghir be le flag dyal edible 
+#blan
         if self.edible:
             self.edibality_time += dt
             if self.edibality_time >= 7800:
