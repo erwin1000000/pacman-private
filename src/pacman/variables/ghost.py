@@ -89,7 +89,15 @@ class Ghost(ABC):
                 self.edible = False
                 self.edibality_time = 0
                 self.speed = self.default_speed
+###############################################################################
+#younes
+###############################################################################
+    def freez_on(self):
+        self.moving = False
 
+    def freez_off(self):
+        self.moving = True
+###############################################################################
     @abstractmethod
     def draw(self) -> bool:
         pass

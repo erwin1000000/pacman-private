@@ -3,6 +3,7 @@ from src.pacman.models.directions import Directions # type: ignore
 from src.pacman.tabs.game_tab.cell.wall import WALL_THICKNESS_RATIO
 from src.pacman.tabs.game_tab.maze import MazeSurface
 from src.pacman.tabs.main_menu_tab import MainMenu
+from src.pacman.tabs.pause_tab import PauseTab
 from src.pacman.tabs.view_highscores_tab import ViewHighScores
 from src.pacman.tabs.instructions_tab import Instructions
 from src.pacman.tabs.game_tab.game_tab import GameTab
@@ -15,7 +16,7 @@ MAIN_MENU_TAB = 0
 HIGH_SCORES_TAB = 1
 INSTRUCTIONS_TAB = 2
 GAME_TAB = 3
-
+PAUSE_TAB = 4
 
 class Game:
     def __init__(self, data: Data):
@@ -36,6 +37,10 @@ class Game:
                         self.window_height,
                         (40, 40, 40)
                         )
+        self.game_tab = GameTab(
+                self.window_width,
+                self.window_height,
+                self.data)
         self.tabs = [
             main_menu_tab,
             ViewHighScores(
@@ -79,12 +84,16 @@ class Game:
                     "       You must finish the maze before\n"
                     "       the level maximum time runs out.\n"
                     )),
-            GameTab(
-                self.window_width,
-                self.window_height,
-                self.data
-                )
+                self.game_tab,
+                PauseTab(
+                    self.window_width,
+                    self.window_height,
+                    "Pause",
+                    (0, 0, 0, 200),
+                    self.game_tab
+                    )
             ]
+        self.i = -1
 
     def events(self) -> None:
         for event in pygame.event.get():
@@ -95,7 +104,7 @@ class Game:
             #     self.window_height = event.h
             #     for tab in self.tabs:
             #         tab.window_size_update(event.w, event.h)
-            if event.type == pygame.MOUSEMOTION:
+            elif event.type == pygame.MOUSEMOTION:
                 if self.current_tab == MAIN_MENU_TAB:
                     tab = self.tabs[MAIN_MENU_TAB]
                     for button in tab.buttons:
@@ -103,66 +112,110 @@ class Game:
                             button.mouse_inside = True
                         else:
                             button.mouse_inside = False
-                if self.current_tab == HIGH_SCORES_TAB:
+                elif self.current_tab == HIGH_SCORES_TAB:
                     tab = self.tabs[HIGH_SCORES_TAB]
                     exit_button = tab.exit_button
                     if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                         exit_button.mouse_inside = True
                     else:
                         exit_button.mouse_inside = False
-                if self.current_tab == INSTRUCTIONS_TAB:
+                elif self.current_tab == INSTRUCTIONS_TAB:
                     tab = self.tabs[INSTRUCTIONS_TAB]
                     exit_button = tab.exit_button
                     if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                         exit_button.mouse_inside = True
                     else:
                         exit_button.mouse_inside = False
-            if event.type == pygame.MOUSEBUTTONDOWN:
+                elif self.current_tab == PAUSE_TAB:
+                    tab = self.tabs[PAUSE_TAB]
+                    for button in tab.buttons:
+                        if button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                            button.mouse_inside = True
+                        else:
+                            button.mouse_inside = False
+            elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     if self.current_tab == MAIN_MENU_TAB:
                         tab = self.tabs[MAIN_MENU_TAB]
                         start_game_button = tab.buttons[0]
+                        high_scores_button = tab.buttons[1]
+                        instructions_button = tab.buttons[2]
+                        exit_button = tab.buttons[3]
                         if start_game_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             start_game_button.mouse_clicked = True
                             self.current_tab = GAME_TAB
-                        high_scores_button = tab.buttons[1]
-                        if high_scores_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                        elif high_scores_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             high_scores_button.mouse_clicked = True
                             self.current_tab = HIGH_SCORES_TAB
-                        instructions_button = tab.buttons[2]
-                        if instructions_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                        elif instructions_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             instructions_button.mouse_clicked = True
                             self.current_tab = INSTRUCTIONS_TAB
-                        exit_button = tab.buttons[3]
-                        if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                        elif exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             exit_button.mouse_clicked = True
                             self.running = False
-                    if self.current_tab == HIGH_SCORES_TAB:
+                    elif self.current_tab == HIGH_SCORES_TAB:
                         tab = self.tabs[HIGH_SCORES_TAB]
                         exit_button = tab.exit_button
                         if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             exit_button.mouse_clicked = True
                             self.current_tab = MAIN_MENU_TAB
-                    if self.current_tab == INSTRUCTIONS_TAB:
+                    elif self.current_tab == INSTRUCTIONS_TAB:
                         tab = self.tabs[INSTRUCTIONS_TAB]
                         exit_button = tab.exit_button
                         if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             exit_button.mouse_clicked = True
                             self.current_tab = MAIN_MENU_TAB
-            if event.type == pygame.MOUSEBUTTONUP:
+                    elif self.current_tab == PAUSE_TAB:
+                        tab = self.tabs[PAUSE_TAB]
+                        exit_button = tab.exit_button
+                        resume_button = tab.resume_button
+                        main_menu_button = tab.main_menu_button
+                        if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                            exit_button.mouse_clicked = True
+                            self.current_tab = GAME_TAB
+                        elif resume_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                            resume_button.mouse_clicked = True
+                            self.current_tab = GAME_TAB
+                        elif main_menu_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                            main_menu_button.mouse_clicked = True
+                            self.current_tab = MAIN_MENU_TAB
+                            self.game_tab = GameTab(
+                                    self.window_width,
+                                    self.window_height,
+                                    self.data)
+                            self.tabs[GAME_TAB] = self.game_tab
+                            self.tabs[PAUSE_TAB] = PauseTab(
+                                    self.window_width,
+                                    self.window_height,
+                                    "Pause",
+                                    (0, 0, 0, 200),
+                                    self.game_tab)
+            elif event.type == pygame.MOUSEBUTTONUP:
                 if event.button == 1:
-                    if self.current_tab == MAIN_MENU_TAB:
-                        tab = self.tabs[MAIN_MENU_TAB]
-                        for button in tab.buttons:
-                            button.mouse_clicked = False
-                    if self.current_tab == HIGH_SCORES_TAB:
-                        tab = self.tabs[HIGH_SCORES_TAB]
-                        exit_button = tab.exit_button
-                        exit_button.mouse_clicked = False
-                    if self.current_tab == INSTRUCTIONS_TAB:
-                        tab = self.tabs[INSTRUCTIONS_TAB]
-                        exit_button = tab.exit_button
-                        exit_button.mouse_clicked = False
+                    tab = self.tabs[MAIN_MENU_TAB]
+                    for button in tab.buttons:
+                        button.mouse_clicked = False
+                        
+                    tab = self.tabs[HIGH_SCORES_TAB]
+                    exit_button = tab.exit_button
+                    exit_button.mouse_clicked = False
+                    
+                    tab = self.tabs[INSTRUCTIONS_TAB]
+                    exit_button = tab.exit_button
+                    exit_button.mouse_clicked = False
+
+                    tab = self.tabs[PAUSE_TAB]
+                    tab.exit_button.mouse_clicked = False
+                    tab.resume_button.mouse_clicked = False
+                    tab.main_menu_button.mouse_clicked = False
+            elif event.type == pygame.KEYDOWN:
+                if self.current_tab == GAME_TAB:
+                    if event.key == pygame.K_ESCAPE:
+                        self.current_tab = PAUSE_TAB
+                elif self.current_tab == PAUSE_TAB:
+                    if event.key == pygame.K_ESCAPE:
+                        self.current_tab = GAME_TAB
+                        
             # if event.type == pygame.KEYDOWN:
             #     if self.current_tab == GAME_TAB:
             #         if event.key == pygame.K_SPACE:
@@ -175,6 +228,9 @@ class Game:
 
     def draw(self) -> None:
         self.window_surface.fill((0, 0, 0))
+        if self.current_tab != self.i:
+            print(self.current_tab)
+            self.i = self.current_tab
         self.tabs[self.current_tab].draw(self.window_surface)
         pygame.display.flip()
 

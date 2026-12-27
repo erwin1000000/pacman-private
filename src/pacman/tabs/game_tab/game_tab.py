@@ -127,7 +127,7 @@ class GameTab:
 
     def update_pause(self, dt):
             self.pause_time += dt
-            if self.pause_time >= 2000:
+            if self.pause_time >= 100:
                 if self.eaten_paused:
                     self.reinit_all()
                     self.pause_time = 0
@@ -146,6 +146,19 @@ class GameTab:
         self.pacman.respawn()
         for ghost in self.ghosts:
             ghost.respawn()
+###############################################################################
+#younes
+###############################################################################
+    def freez_on(self):
+        self.pacman.freez_on()
+        for ghost in self.ghosts:
+            ghost.freez_on()
+
+    def freez_off(self):
+        self.pacman.freez_off()
+        for ghost in self.ghosts:
+            ghost.freez_off()
+###############################################################################
 
     def draw(self, surface: pygame.Surface) -> None:
         self.maze.draw()

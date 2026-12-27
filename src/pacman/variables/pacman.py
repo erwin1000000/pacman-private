@@ -32,8 +32,16 @@ class Pacman:
             "center": self.center,
             "reached_cell": reached_cell,
         }
+###############################################################################
+#younes
+###############################################################################
+    def freez_on(self):
+        self.moving = False
 
-
+    def freez_off(self):
+        self.moving = True
+###############################################################################
+###############################################################################
     def respawn(self):
         self.x = self.spawn_value["x"]
         self.y = self.spawn_value["y"]
