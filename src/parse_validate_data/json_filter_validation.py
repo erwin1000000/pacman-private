@@ -28,7 +28,10 @@ class FilterValidateExtract:
 
     def _validate(self, text: str | None) -> dict:
         config_fields = {}
-        config_fields = json.loads(text)
+        try:
+            config_fields = json.loads(text)
+        except json.JSONDecodeError:
+            print("Error: the config file is not valid json")
         return config_fields
 
 

@@ -6,9 +6,7 @@ from src.pacman.tabs.main_menu_tab import MainMenu
 from src.pacman.tabs.view_highscores_tab import ViewHighScores
 from src.pacman.tabs.instructions_tab import Instructions
 from src.pacman.tabs.game_tab.game_tab import GameTab
-from src.pacman.variables.ghost import (
-        BlueGhost, PinkGhost, RedGhost, YellowGhost
-        )
+from src.pacman.variables.ghost import BlueGhost, PinkGhost, RedGhost, YellowGhost
 from src.pacman.variables.pacman import Pacman
 from src.parse_validate_data.data_container import Data
 
@@ -183,119 +181,35 @@ class Game:
     def run(self) -> None:
         while self.running:
             dt = self.clock.tick(60)
-            # print(dt)
             self.events()
             
             if self.current_tab == GAME_TAB:
                 keys = pygame.key.get_pressed()
                 game_tab: GameTab = self.tabs[self.current_tab]
                 if (
-#had l if block kay3ni chof ila makantch ate_paused ma3reftch chnahia had ate_paused
-#but ghaliban 3ndha 3la9a m3a pause , dik l3ba khassha tkon mam pausiach 
-#be kholassa had block howa wach ayi 7aja kat7ebess le game false: ila kano kolhom false
-#sir anime
-                    not game_tab.ate_paused  #had ate_paused mafahemhach !!!                                                                       
-                    and not game_tab.eaten_paused
+                    not game_tab.ate_paused 
+                    and not game_tab.eaten_paused 
                     and not game_tab.level_won_pause 
                     and not game_tab.game_over
                 ):
-#hna dezna ta7aja ma pause chno derna ?
                     game_tab.pacman.update_animation(dt)
-#hna gulna le pacman updati animation dyalk kifach ?
-
-#mora mamchit 9rit dik update_animation , hia li kat7el o katssed lfom dyal 
-#pacman asslan rah bayna 7it methode fe class dyal pacman
                     for ghost in game_tab.ghosts:
-#hna kandoro 3la gosts, chono kat3ni had update_edibality??
-#kaykhedem bzf be had dt ? 3lach fe animation kay3ti dt le les methode?
-#raha asslan ga3ma katbedel ? 3la 7assab cho derti fe clock maghadich tbedel
-#raha constant
-#chno kadir had update_edibality ? o 3lach 3tinaha dt ?
-#what i think hia li mertabta be wach gosts te9eder takolhom ola la
-#so kayn chi flag li chi function khera katbetlo , hadi ghir kat2pdatih
-#o kat7esseb che7al dyal lewe9t 9ebel mat7eyed dak effect dyal super-pacgum
                         ghost.update_edibality(dt)
-
-
-
-
-
-                    #HADI HIA CONTROL DYAL L2ASSHOM
-###############################################################################
                     if keys[pygame.K_UP]:
                         game_tab.pacman.moving = True
-#hna hada flag dyal moving , so ma7edo moving ghadi ib9a ghadi , cool
                         for ghost in game_tab.ghosts:
                             if not ghost.started:
                                 ghost.started = True
-#hna che3elna gosts bach ibdaw it7areko
                         if abs(game_tab.pacman.direction.value) == 1:
-#################################################
-                        #1#
-#################################################
-#abs la valeur absolue lach ?
-#3lach ?
-#3la wedit howa baghi massafa ? 7it i9der tkon value negative
-#but 3lach be debt 1?
-#pacman 3refnah
-#direction chno hia ? chi object ? o value methode? ola variable?
-#wait
-#self.direction: Directions= self.spawn_value["direction"]
-#achenahia had spawn_value
-#lach sal7a b3da had value?
-#wait
-# class Directions(Enum):
-#     UP = 1
-#     DOWN = -1
-#     RIGHT = 2
-#     LEFT = -2
-#3merni kehdemt be enum but 3la 7assab ma3a9el 
-#kat7etajha fach kat7etaj flags kter mn true o false
-#ok howa fin 7etajha hna
-#directions
-# chno hia spawn_value??
-# spawn value hia wa7ed dic li fiha les info fin khass
-#pacman itssepawna
-#sf fhemt fhmt
-#hna fe had condition baghi ichof ghir wach tl3ti lfo9 ola lte7t
-######################################################
-                        #2
-#####################################################
-#chno lfilm
-#lfilm howa 3lach hadchi kaml
-#awel 7aja
-#galik wach 7na fe game_tab ? True
-#zid
-#jm3 le keys , o sava gametab fe variable bach tjih sahela
-#zid
-#galik wach makayna 7eta chi condition dyal pause
-#ila ah, start the game
-#galik wach lbotona dyal tl3 lfo9 twerkat??
-#ila ah:
-#
-
                             if game_tab.pacman.direction == Directions.DOWN:
                                 game_tab.pacman.direction = Directions.UP
                         else:
                             game_tab.pacman.next_move = Directions.UP
-######################################################
-                        #3
-######################################################
-#hadchi conplex a sat, next_move b7al ila katssena chi l3nba khera li ghadi
-# t updatiha
-
-#hadchi li lta7t kaml imkn nfss logic
-
-
                     if keys[pygame.K_DOWN]:
-                        #had l part kat3awed momkin tjm3 ?
-                        #blach kheliha bayna 7essen
-                        #########################
                         game_tab.pacman.moving = True
                         for ghost in game_tab.ghosts:
                             if not ghost.started:
                                 ghost.started = True
-                        ############################
                         if abs(game_tab.pacman.direction.value) == 1:
                             if game_tab.pacman.direction == Directions.UP:
                                 game_tab.pacman.direction = Directions.DOWN
@@ -321,28 +235,9 @@ class Game:
                                 game_tab.pacman.direction = Directions.RIGHT
                         else:
                             game_tab.pacman.next_move = Directions.RIGHT
-###############################################################################
-                                #TSSALA
-###############################################################################
-#                 if (
-#                     not game_tab.ate_paused                                                                
-#                     and not game_tab.eaten_paused
-#                     and not game_tab.level_won_pause 
-#                     and not game_tab.game_over
-#                 ):
-
-###############################################################################
-                                # TE7erak
-###############################################################################
                     game_tab.pacman.move_forward(dt / 1000)
-                    #chnhia had move_forward?
-                    #ghadi dt mertabta be lwa9t machi position?
-                    #lach 3taha dt ?
                     for ghost in game_tab.ghosts:
                         ghost.move_forward(dt / 1000)
-
-###############################################################################
-###############################################################################
                 else:
                     game_tab.update_pause(dt)
                 if (
@@ -350,6 +245,12 @@ class Game:
                     and not game_tab.eaten_paused 
                     and game_tab.game_over
                 ):
+                    print(f"""
+                        lives: {game_tab.lives}
+                        not game_tab.ate_paused : {not game_tab.ate_paused }
+                        not game_tab.eaten_paused : {not game_tab.eaten_paused }
+                        game_tab.game_over: {game_tab.game_over}
+                    """)
                     self.tabs[3] = GameTab(
                         self.window_width,
                         self.window_height,
