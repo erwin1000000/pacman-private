@@ -116,6 +116,10 @@ class GameTab:
         self.level_won_pause = False
         self.cheat_mode = False
 
+## younes
+        self.hold_eaten_ghosts = []
+
+
     def generate_maze(
         self, level_columns: int, level_rows: int, seed: int
     ) -> list[list[int]]:
@@ -123,11 +127,14 @@ class GameTab:
         maze_generator.generate()
         maze_grid = maze_generator.maze
         return maze_grid
-
-
+###############################################################################
+# nadir original:
+# the problem with this function is that it pause the gosts and the player
+# at the same time if one of them got eaten
+###############################################################################
     def update_pause(self, dt):
             self.pause_time += dt
-            if self.pause_time >= 100:
+            if self.pause_time >= 2000:
                 if self.eaten_paused:
                     self.reinit_all()
                     self.pause_time = 0
@@ -140,25 +147,63 @@ class GameTab:
                     self.pause_time = 0
                     self.ate_paused = False
 
+###############################################################################
+###############################################################################
 
+###############################################################################
+# younes
+###############################################################################
+#chno kadir had function ??
+#had function katakhod dt o chno kadir bih ?
+# katb9a tzid 3la pause time
+# okey 
+# chno lblan
+# 3lach katb9a tzid 3la pause time ?
+# 
+    # def update_pause(self, dt):
+    #         self.pause_time += dt
+    #         if self.eaten_paused:
+    #             # self.reinit_all()
+    #             self.pacman.respawn()
+    #             # self.pause_time = 0
+    #             self.eaten_paused = False
+    #         if self.eaten_ghost:
+    #             self.pause_time = 0
+    #             self.hold_eaten_ghosts.append(self.eaten_ghost)
+    #             self.eaten_ghost = None
+    #         if self.pause_time >= 1000:
+    #             for ghost in self.hold_eaten_ghosts:
+    #                 ghost.respawn()
+    #             self.eaten_ghost = None
+    #             self.pause_time = 0
+    #             self.ate_paused = False
+
+    # def update_pause(self, dt):
+    #         self.pause_time += dt
+    #         if self.eaten_paused:
+    #             self.pacman.respawn()
+    #             # self.pause_time = 0
+    #             self.eaten_paused = False
+    #         # if self.pause_time >= 1000:
+    #         if self.ate_paused:
+    #             if self.eaten_ghost:
+    #                 # self.pacman.respawn()
+    #                 # self.eaten_ghost.respawn()
+    #                 self.hold_eaten_ghosts.append((self.eaten_ghost, self.pause_time))
+    #                 self.eaten_ghost = None
+    #             # self.pause_time = 0
+    #             # self.ate_paused = False
+    #         for ghost, t in self.hold_eaten_ghosts:
+    #             if self.pause_time - t >= 5000:
+    #                 ghost.respawn()
+    #                 self.hold_eaten_ghosts.pop(0)
+###############################################################################
+###############################################################################
 
     def reinit_all(self):
         self.pacman.respawn()
         for ghost in self.ghosts:
             ghost.respawn()
-###############################################################################
-#younes
-###############################################################################
-    def freez_on(self):
-        self.pacman.freez_on()
-        for ghost in self.ghosts:
-            ghost.freez_on()
-
-    def freez_off(self):
-        self.pacman.freez_off()
-        for ghost in self.ghosts:
-            ghost.freez_off()
-###############################################################################
 
     def draw(self, surface: pygame.Surface) -> None:
         self.maze.draw()

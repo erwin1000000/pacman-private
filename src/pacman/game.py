@@ -94,6 +94,8 @@ class Game:
                     )
             ]
         self.i = -1
+        self.hold_color1 = None
+        self.hold_color2 = None
 
     def events(self) -> None:
         for event in pygame.event.get():
@@ -142,42 +144,43 @@ class Game:
                         instructions_button = tab.buttons[2]
                         exit_button = tab.buttons[3]
                         if start_game_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            start_game_button.mouse_clicked = True
+                            # start_game_button.mouse_clicked = True
                             self.current_tab = GAME_TAB
                         elif high_scores_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            high_scores_button.mouse_clicked = True
+                            # high_scores_button.mouse_clicked = True
                             self.current_tab = HIGH_SCORES_TAB
                         elif instructions_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            instructions_button.mouse_clicked = True
+                            # instructions_button.mouse_clicked = True
                             self.current_tab = INSTRUCTIONS_TAB
                         elif exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            exit_button.mouse_clicked = True
+                            # exit_button.mouse_clicked = True
                             self.running = False
                     elif self.current_tab == HIGH_SCORES_TAB:
                         tab = self.tabs[HIGH_SCORES_TAB]
                         exit_button = tab.exit_button
                         if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            exit_button.mouse_clicked = True
+                            # exit_button.mouse_clicked = True
                             self.current_tab = MAIN_MENU_TAB
                     elif self.current_tab == INSTRUCTIONS_TAB:
                         tab = self.tabs[INSTRUCTIONS_TAB]
                         exit_button = tab.exit_button
                         if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            exit_button.mouse_clicked = True
+                            # exit_button.mouse_clicked = True
                             self.current_tab = MAIN_MENU_TAB
                     elif self.current_tab == PAUSE_TAB:
                         tab = self.tabs[PAUSE_TAB]
                         exit_button = tab.exit_button
                         resume_button = tab.resume_button
                         main_menu_button = tab.main_menu_button
+                        cheat_button = tab.cheate_button
                         if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            exit_button.mouse_clicked = True
+                            # exit_button.mouse_clicked = True
                             self.current_tab = GAME_TAB
                         elif resume_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            resume_button.mouse_clicked = True
+                            # resume_button.mouse_clicked = True
                             self.current_tab = GAME_TAB
                         elif main_menu_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            main_menu_button.mouse_clicked = True
+                            # main_menu_button.mouse_clicked = True
                             self.current_tab = MAIN_MENU_TAB
                             self.game_tab = GameTab(
                                     self.window_width,
@@ -190,24 +193,34 @@ class Game:
                                     "Pause",
                                     (0, 0, 0, 200),
                                     self.game_tab)
-            elif event.type == pygame.MOUSEBUTTONUP:
-                if event.button == 1:
-                    tab = self.tabs[MAIN_MENU_TAB]
-                    for button in tab.buttons:
-                        button.mouse_clicked = False
-                        
-                    tab = self.tabs[HIGH_SCORES_TAB]
-                    exit_button = tab.exit_button
-                    exit_button.mouse_clicked = False
-                    
-                    tab = self.tabs[INSTRUCTIONS_TAB]
-                    exit_button = tab.exit_button
-                    exit_button.mouse_clicked = False
-
-                    tab = self.tabs[PAUSE_TAB]
-                    tab.exit_button.mouse_clicked = False
-                    tab.resume_button.mouse_clicked = False
-                    tab.main_menu_button.mouse_clicked = False
+                        elif cheat_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                            tab.game_tab.cheat_mode = not (tab.game_tab.cheat_mode)
+                            if tab.game_tab.cheat_mode:
+                                self.hold_color1 = cheat_button.idle_color
+                                self.hold_color2 = cheat_button.hovered_color
+                                cheat_button.idle_color = cheat_button.clicked_color
+                                cheat_button.hovered_color = cheat_button.clicked_color
+                            else:
+                                cheat_button.idle_color = self.hold_color1
+                                cheat_button.hovered_color = self.hold_color2
+            # elif event.type == pygame.MOUSEBUTTONUP:
+            #     if event.button == 1:
+            #         tab = self.tabs[MAIN_MENU_TAB]
+            #         for button in tab.buttons:
+            #             button.mouse_clicked = False
+            #
+            #         tab = self.tabs[HIGH_SCORES_TAB]
+            #         exit_button = tab.exit_button
+            #         exit_button.mouse_clicked = False
+            #
+            #         tab = self.tabs[INSTRUCTIONS_TAB]
+            #         exit_button = tab.exit_button
+            #         exit_button.mouse_clicked = False
+            #
+            #         tab = self.tabs[PAUSE_TAB]
+            #         tab.exit_button.mouse_clicked = False
+            #         tab.resume_button.mouse_clicked = False
+            #         tab.main_menu_button.mouse_clicked = False
             elif event.type == pygame.KEYDOWN:
                 if self.current_tab == GAME_TAB:
                     if event.key == pygame.K_ESCAPE:

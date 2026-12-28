@@ -17,13 +17,13 @@ class PauseTab(Tab):
         game_tab: GameTab,
     ):
         self.tab_width = window_height - (window_height / 2)
-        self.tab_height = window_height / 4
+        self.tab_height = window_height / 3
         self.x = (window_width - self.tab_width) / 2
         self.y = (window_height - self.tab_height) / 2
         self.tab_surface = pygame.Surface(
             (self.tab_width, self.tab_height), pygame.SRCALPHA
         )
-        self.top_banner_height = self.tab_height / 5
+        self.top_banner_height = self.tab_height / 6
         self.title_bar = Button(
             self.tab_width,
             self.top_banner_height,
@@ -52,7 +52,7 @@ class PauseTab(Tab):
             (255, 0, 0)
         )
         buttons_w = self.tab_width - (self.tab_width / 6)
-        buttons_h = self.tab_height / 5
+        buttons_h = self.tab_height / 6
         buttons_x = (self.tab_width - buttons_w) / 2
         buttons_y = 20 + self.top_banner_height
         self.resume_button = Button(
@@ -67,12 +67,24 @@ class PauseTab(Tab):
                 (255, 200, 43),
                 (247, 86, 40)
                 )
-        
-        self.main_menu_button = Button(
+        self.cheate_button = Button(
                 buttons_w,
                 buttons_h,
                 buttons_x,
                 buttons_y + buttons_h + 20,
+                "Cheat mode",
+                (255, 255, 255),
+                Path("./src/fonts/Pixel-Game.otf"),
+                (255, 145, 0),
+                (255, 200, 43),
+                (247, 86, 40)
+                )
+
+        self.main_menu_button = Button(
+                buttons_w,
+                buttons_h,
+                buttons_x,
+                buttons_y + (2 * (buttons_h + 20)),
                 "Main menu",
                 (255, 255, 255),
                 Path("./src/fonts/Pixel-Game.otf"),
@@ -83,6 +95,7 @@ class PauseTab(Tab):
         self.buttons = [
                 self.exit_button,
                 self.resume_button,
+                self.cheate_button,
                 self.main_menu_button
                 ]
 
