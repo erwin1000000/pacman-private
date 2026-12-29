@@ -9,22 +9,63 @@ from src.pacman.tabs.game_tab.maze import MazeSurface
 
 class Pacman:
     def __init__(self, x: float, y: float, direction: Directions, cell_size: float, maze: MazeSurface, reached_cell: Cell):
+###############################################################################
         self.x = x
         self.y = y
+###############################################################################
+#3lach an7tajo started?
+#imkn fach ghadi nbdaw le game khass maytra wallo 7eta t9iss chi sahm fe keyboa
+#rd
         self.started = False
+###############################################################################
+#had moving imkn mdyora bach ila kan wa9f fe blassto tkon false
+# o fe l7ala dyal ila dreb fe chi 7it o 7bess 
         self.moving = False
+###############################################################################
+#had directions ma3reftch 3lach dayrhom Enum?
+# 7it lta7t kay3awed i7awelhom le str
+# so what is the point
         self.direction = direction
+
+###############################################################################
+#3lach * 5 
+# kifach ghadi ikhedem be had speed ?
         # self.speed = min(cell_size * 5, 400)
         self.speed = cell_size * 5
+###############################################################################
         self.center = (self.x + cell_size / 2, self.y + cell_size / 2)
         self.cell_size = cell_size
         self.maze = maze
+###############################################################################
+#imkn kayssejel le keyboad li t9ass o 7eta kaykon pacman fe write place 3ad 
+# kaytesecuta
+# b7al chi queue ,
+# awel key kitjereb howa lewel
+# imken ?
+
+# la kayssejel ghir next_move machi kter
+# so 3ala ma adon ghadi ikon kayssejel awel we7eda
+#ila 3titih chi we7da khera ghadi ignoriha
+# so makaynch queue
         self.next_move: Directions | None = None
+###############################################################################
+#hadi mrtabta be animation
         self.open_mouth = False
         self.animation_time = 0
+###############################################################################
+#hadi cell li rah db fiha
+
+# wach kayredha None fach kayfotha be chwia ?
+# o 7eta kaywesse le jaya 3ad kayredha kayna ?
         self.reached_cell = reached_cell
+###############################################################################
         real_cell_size = self.cell_size - (2 * (self.cell_size / WALL_THICKNESS_RATIO))
+###############################################################################
+#sayb rect dyalo hhhhh
+#nadi
+#wa3r
         self.pacman_rect = Rect(0, 0, real_cell_size * 0.8, real_cell_size  * 0.8)
+###############################################################################
         self.spawn_value = {
             "x": self.x,
             "y": self.y,
@@ -166,6 +207,9 @@ class Pacman:
         return 6
 
     def draw(self) -> tuple:
+###############################################################################
+#3lach had partia??
+#chno hia had self.direction??
         match self.direction:
             case Directions.UP:
                 direction = "up"
@@ -175,6 +219,7 @@ class Pacman:
                 direction = "left"
             case Directions.RIGHT:
                 direction = "right"
+###############################################################################
         ate_gum = (False, False)
 
         pacman_x = self.x + self.cell_size / 2

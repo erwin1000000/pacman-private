@@ -2,6 +2,7 @@ import pygame
 from src.pacman.models.directions import Directions # type: ignore
 from src.pacman.tabs.game_tab.cell.cell import Cell
 from src.pacman.tabs.game_tab.cell.wall import WALL_THICKNESS_RATIO
+from src.pacman.variables.bottom_banner import BottomBanner
 
 MAZE_BACKGROUND_COLOR = (15, 40, 50)
 
@@ -17,6 +18,7 @@ class MazeSurface:
         cell_size: float,
         maze_grid: list[list[int]],
         wall_color: tuple[int, int, int],
+        lives
     ):
         self.width = width
         self.height = height
@@ -31,6 +33,8 @@ class MazeSurface:
         self.wall_color = wall_color
         self.maze_cells = self.make_cells()
 
+        
+        self.bottom_banner = BottomBanner(self.width, self.bottom_banner_height, MAZE_BACKGROUND_COLOR, lives)
 
     def get_cell(self, center: tuple[float, float], direction: Directions, speed: float) -> Cell | None:
         def calculate_col_row(center_pos: float):
@@ -163,3 +167,11 @@ class MazeSurface:
             for cell in row_cells:
                 cell.draw(self.maze_surface)
         # tab_surface.blit(self.maze_surface, (self.x, self.y))
+        self.bottom_banner.draw(self.maze_surface, 0, self.height)
+        
+
+
+
+
+
+

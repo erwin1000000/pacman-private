@@ -251,7 +251,7 @@ class Game:
         while self.running:
             dt = self.clock.tick(60)
             self.events()
-            
+            # self.update()
             if self.current_tab == GAME_TAB:
                 keys = pygame.key.get_pressed()
                 game_tab: GameTab = self.tabs[self.current_tab]
@@ -320,11 +320,18 @@ class Game:
                         not game_tab.eaten_paused : {not game_tab.eaten_paused }
                         game_tab.game_over: {game_tab.game_over}
                     """)
-                    self.tabs[3] = GameTab(
-                        self.window_width,
-                        self.window_height,
-                        self.data
-                    )
+                    self.game_tab = GameTab(
+                            self.window_width,
+                            self.window_height,
+                            self.data
+                            )
+                    self.tabs[GAME_TAB] = self.game_tab
+                    self.tabs[PAUSE_TAB] = PauseTab(
+                            self.window_width,
+                            self.window_height,
+                            "Pause",
+                            (0, 0, 0, 200),
+                            self.game_tab)
                     self.current_tab = 0
 
                 if game_tab.level_won_pause:

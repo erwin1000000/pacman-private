@@ -25,7 +25,7 @@ class Button:
         self.idle_color = idle_color
         self.hovered_color = hovered_color
         self.clicked_color = clicked_color
-        self.button_surface = pygame.Surface((width, height), pygame.SRCALPHA)
+        self.button_surface = pygame.Surface((width, height))
         self.button_text = Text(text, font_path, text_color)
         self.mouse_inside = False
         self.mouse_clicked = False
