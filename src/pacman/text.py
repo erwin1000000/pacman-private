@@ -18,7 +18,7 @@ class Text:
         self.background_color = background_color
 
     def fit_font(
-        self, max_width: float, max_height: float | None
+            self, max_width: float, max_height: float | None, slak: bool
     ) -> tuple[int, int, int, pygame.font.Font]:
         """Grow the font size until the rendered text fills the given box.
 
@@ -28,24 +28,31 @@ class Text:
         font_size = 1
         text_width = 1
         text_height = 1
-        if max_height:
-            while text_height < max_height:
-                font = pygame.Font(self.font_path, font_size)
-                text_width, text_height = font.size(self.text)
-                font_size += 1
+        if not slak:
+            if max_height:
+                while text_height < max_height:
+                    font = pygame.Font(self.font_path, font_size)
+                    text_width, text_height = font.size(self.text)
+                    font_size += 1
+            else:
+                while text_width < max_width:
+                    font = pygame.Font(self.font_path, font_size)
+                    text_width, text_height = font.size(self.text)
+                    font_size += 1
+            self.font = font
+            return (font_size, text_width, text_height, font)
         else:
-            while text_width < max_width:
+            while text_height < max_height and text_width < max_width:
                 font = pygame.Font(self.font_path, font_size)
                 text_width, text_height = font.size(self.text)
                 font_size += 1
-        self.font = font
-        return (font_size, text_width, text_height, font)
+            return (font_size, text_width, text_height, font)
 
     def _get_text_surface(
-        self, max_width: float, max_height: float | None
+            self, max_width: float, max_height: float | None, slak: bool
     ) -> pygame.Surface:
         if not self.font:
-            _, __, ___, self.font = self.fit_font(max_width, max_height)
+            _, __, ___, self.font = self.fit_font(max_width, max_height, slak)
         return self.font.render(self.text, True, self.color, self.background_color)
 
     def draw(
@@ -55,9 +62,10 @@ class Text:
         text_max_height: float | None,
         x: float,
         y: float,
+        slak: bool = False
     ) -> None:
         if not self.text_surface:
-            self.text_surface = self._get_text_surface(text_max_width, text_max_height)
+            self.text_surface = self._get_text_surface(text_max_width, text_max_height, slak)
         if text_max_height:
             # Centre the text in the surface it is drawn on.
             surface_width = surface.get_width()

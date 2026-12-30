@@ -11,18 +11,18 @@ class Info:
         title_surface = Surface((w / 2, h))
         title_surface.fill(background_color)
         text = Text(title, None, (255, 255, 255), None)
-        text.draw(title_surface, w / 2, h - (h / 5), 0, 0)
+        text.draw(title_surface, w / 2, h - (h / 5), 0, 0, slak=True)
         self.nbr_surface = Surface((w / 2, h))
         self.nbr_surface.fill(background_color)
         n = Text(str(nbr), None, (255, 255, 255), None)
-        n.draw(self.nbr_surface, w / 2, h - (h / 5), 0, 0)
+        n.draw(self.nbr_surface, w / 2, h - (h / 5), 0, 0, slak=True)
         self.info_surface.blit(title_surface, (0, 0))
         self.info_surface.blit(self.nbr_surface, (w / 2, 0))
 
     def update(self, nbr):
         self.nbr_surface.fill(self.background_color)
         n = Text(str(nbr), None, (255, 255, 255), None)
-        n.draw(self.nbr_surface, self.w / 2, self.h, 0, 0)
+        n.draw(self.nbr_surface, self.w / 2, self.h, 0, 0, slak=True)
         self.info_surface.blit(self.nbr_surface, (self.w / 2, 0))
 
     def draw(self, surface, x, y):
@@ -33,9 +33,9 @@ class BottomBanner:
     def __init__(self, w, h, background_color, lives):
         self.w = w
         self.banner_surface = Surface((w, h))
-        self.score = Info(w / 3, h, "score : ", 0, background_color)
-        self.lives = Info(w / 3, h, "lives : ", lives, background_color)
-        self.time = Info(w / 3, h, "time : ", 0, background_color)
+        self.score = Info(w / 3, h, " score : ", 0, background_color)
+        self.lives = Info(w / 3, h, " lives : ", lives, background_color)
+        self.time = Info(w / 3, h, " time : ", 0, background_color)
     
     def update(self, score=None, lives=None, time=None):
         if score:

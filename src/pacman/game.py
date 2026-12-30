@@ -380,7 +380,8 @@ class Game:
                             self.tabs[3].bottom_banner_height,
                             self.tabs[3].cell_size,
                             self.tabs[3].maze_grid,
-                            (255, 255, 255)
+                            (255, 255, 255),
+                            self.tabs[3].lives
                         )
                         self.tabs[3].pacman = Pacman(
                             x = self.tabs[3].maze.get_center_playable_cell()[0],
