@@ -1,5 +1,6 @@
 from pygame import Surface
 from src.pacman.text import Text
+from pathlib import Path
 
 class Info:
     def __init__(self, w, h, title, nbr, background_color):
@@ -10,19 +11,20 @@ class Info:
         self.info_surface.fill(background_color)
         title_surface = Surface((w / 2, h))
         title_surface.fill(background_color)
-        text = Text(title, None, (255, 255, 255), None)
+        text = Text(title, Path("./src/fonts/SuperMario256.ttf"), (255, 255, 255), None)
         text.draw(title_surface, w / 2, h - (h / 5), 0, 0, slak=True)
+        self.text_h = text.text_surface.get_height()
         self.nbr_surface = Surface((w / 2, h))
         self.nbr_surface.fill(background_color)
-        n = Text(str(nbr), None, (255, 255, 255), None)
-        n.draw(self.nbr_surface, w / 2, h - (h / 5), 0, 0, slak=True)
+        n = Text(str(nbr), Path("./src/fonts/SuperMario256.ttf"), (255, 255, 255), None)
+        n.draw(self.nbr_surface, w / 2, self.text_h, 0, 0, slak=True)
         self.info_surface.blit(title_surface, (0, 0))
         self.info_surface.blit(self.nbr_surface, (w / 2, 0))
 
     def update(self, nbr):
         self.nbr_surface.fill(self.background_color)
-        n = Text(str(nbr), None, (255, 255, 255), None)
-        n.draw(self.nbr_surface, self.w / 2, self.h, 0, 0, slak=True)
+        n = Text(str(nbr), Path("./src/fonts/SuperMario256.ttf"), (255, 255, 255), None)
+        n.draw(self.nbr_surface, self.w / 2, self.text_h, 0, 0, slak=True)
         self.info_surface.blit(self.nbr_surface, (self.w / 2, 0))
 
     def draw(self, surface, x, y):
