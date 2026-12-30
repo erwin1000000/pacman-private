@@ -6,6 +6,8 @@ import pygame
 from src.pacman.variables.button import Button
 from pathlib import Path
 
+from src.pacman.variables.stop_watch import StopWatch
+
 
 class PauseTab(Tab):
     def __init__(
@@ -99,8 +101,8 @@ class PauseTab(Tab):
                 self.main_menu_button
                 ]
 
-    def draw(self, surface: pygame.Surface) -> None:
-        self.game_tab.draw(surface)
+    def draw(self, surface: pygame.Surface, stop_watch: StopWatch) -> None:
+        self.game_tab.draw(surface, stop_watch)
         self.tab_surface.fill(self.background_color)
         self.title_bar.draw(self.tab_surface)
         for botton in self.buttons:

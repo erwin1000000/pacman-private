@@ -32,9 +32,8 @@ class MazeSurface:
         self.maze_grid = maze_grid
         self.wall_color = wall_color
         self.maze_cells = self.make_cells()
-
-        
         self.bottom_banner = BottomBanner(self.width, self.bottom_banner_height, MAZE_BACKGROUND_COLOR, lives)
+
 
     def get_cell(self, center: tuple[float, float], direction: Directions, speed: float) -> Cell | None:
         def calculate_col_row(center_pos: float):

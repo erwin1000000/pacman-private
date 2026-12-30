@@ -7,8 +7,10 @@ from src.pacman.tabs.pause_tab import PauseTab
 from src.pacman.tabs.view_highscores_tab import ViewHighScores
 from src.pacman.tabs.instructions_tab import Instructions
 from src.pacman.tabs.game_tab.game_tab import GameTab
+from src.pacman.variables import stop_watch
 from src.pacman.variables.ghost import BlueGhost, PinkGhost, RedGhost, YellowGhost
 from src.pacman.variables.pacman import Pacman
+from src.pacman.variables.stop_watch import StopWatch
 from src.parse_validate_data.data_container import Data
 
 # Index of each tab in self.tabs, used by self.current_tab.
@@ -96,6 +98,8 @@ class Game:
         self.i = -1
         self.hold_color1 = None
         self.hold_color2 = None
+
+        self.stop_watch = StopWatch()
 
     def events(self) -> None:
         for event in pygame.event.get():
@@ -224,9 +228,12 @@ class Game:
             elif event.type == pygame.KEYDOWN:
                 if self.current_tab == GAME_TAB:
                     if event.key == pygame.K_ESCAPE:
+                        self.stop_watch.stop()
                         self.current_tab = PAUSE_TAB
                 elif self.current_tab == PAUSE_TAB:
                     if event.key == pygame.K_ESCAPE:
+                        if self.stop_watch.init:
+                            self.stop_watch.start()
                         self.current_tab = GAME_TAB
                         
             # if event.type == pygame.KEYDOWN:
@@ -244,7 +251,12 @@ class Game:
         if self.current_tab != self.i:
             print(self.current_tab)
             self.i = self.current_tab
-        self.tabs[self.current_tab].draw(self.window_surface)
+        if self.current_tab == GAME_TAB:
+            self.tabs[self.current_tab].draw(self.window_surface, self.stop_watch)
+        elif self.current_tab == PAUSE_TAB:
+            self.tabs[self.current_tab].draw(self.window_surface, self.stop_watch)
+        else:
+            self.tabs[self.current_tab].draw(self.window_surface)
         pygame.display.flip()
 
     def run(self) -> None:
@@ -255,6 +267,7 @@ class Game:
             if self.current_tab == GAME_TAB:
                 keys = pygame.key.get_pressed()
                 game_tab: GameTab = self.tabs[self.current_tab]
+               # lia kan maklach + matkalch + marbe7ch + mazal la3b 
                 if (
                     not game_tab.ate_paused 
                     and not game_tab.eaten_paused 
@@ -265,6 +278,7 @@ class Game:
                     for ghost in game_tab.ghosts:
                         ghost.update_edibality(dt)
                     if keys[pygame.K_UP]:
+                        self.stop_watch.start()
                         game_tab.pacman.moving = True
                         for ghost in game_tab.ghosts:
                             if not ghost.started:
@@ -275,6 +289,7 @@ class Game:
                         else:
                             game_tab.pacman.next_move = Directions.UP
                     if keys[pygame.K_DOWN]:
+                        self.stop_watch.start()
                         game_tab.pacman.moving = True
                         for ghost in game_tab.ghosts:
                             if not ghost.started:
@@ -285,6 +300,7 @@ class Game:
                         else:
                             game_tab.pacman.next_move = Directions.DOWN
                     if keys[pygame.K_LEFT]:
+                        self.stop_watch.start()
                         game_tab.pacman.moving = True
                         for ghost in game_tab.ghosts:
                             if not ghost.started:
@@ -295,6 +311,7 @@ class Game:
                         else:
                             game_tab.pacman.next_move = Directions.LEFT
                     if keys[pygame.K_RIGHT]:
+                        self.stop_watch.start()
                         game_tab.pacman.moving = True
                         for ghost in game_tab.ghosts:
                             if not ghost.started:
@@ -308,7 +325,7 @@ class Game:
                     for ghost in game_tab.ghosts:
                         ghost.move_forward(dt / 1000)
                 else:
-                    game_tab.update_pause(dt)
+                    game_tab.update_pause(dt, self.stop_watch)
                 if (
                     not game_tab.ate_paused 
                     and not game_tab.eaten_paused 
@@ -332,6 +349,8 @@ class Game:
                             "Pause",
                             (0, 0, 0, 200),
                             self.game_tab)
+
+                    ## kayred le main menu
                     self.current_tab = 0
 
                 if game_tab.level_won_pause:

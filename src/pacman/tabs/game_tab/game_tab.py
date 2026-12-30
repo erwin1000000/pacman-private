@@ -4,6 +4,7 @@ from mazegenerator import MazeGenerator
 from src.pacman.variables.bottom_banner import BottomBanner
 from src.pacman.variables.ghost import BlueGhost, PinkGhost, RedGhost, YellowGhost
 from src.pacman.variables.pacman import Pacman
+from src.pacman.variables.stop_watch import StopWatch
 from src.parse_validate_data.data_container import Data
 from src.pacman.tabs.game_tab.maze import MazeSurface
 from src.pacman.tabs.game_tab.cell.wall import WALL_THICKNESS_RATIO
@@ -196,7 +197,8 @@ class GameTab:
 # the problem with this function is that it pause the gosts and the player
 # at the same time if one of them got eaten
 ###############################################################################
-    def update_pause(self, dt):
+    def update_pause(self, dt, stop_watch: StopWatch):
+            stop_watch.stop()
             self.pause_time += dt
             if self.pause_time >= 2000:
                 if self.eaten_paused:
@@ -210,6 +212,8 @@ class GameTab:
                         self.eaten_ghost = None
                     self.pause_time = 0
                     self.ate_paused = False
+                # if stop_watch.init:
+                #     stop_watch.start()
 
 ###############################################################################
 ###############################################################################
@@ -280,12 +284,14 @@ class GameTab:
 ###############################################################################
 
 ###############################################################################
-    def draw(self, surface: pygame.Surface) -> None:
+    def draw(self, surface: pygame.Surface,
+             stop_watch: StopWatch) -> None:
 ###############################################################################
 #hadi bedelha nadir , ma3reftch 3lach?, 7eyed lblan dyal tbliti fe wi
 #okey 7yed dak lbaln li knt kandir dyal kanssayb surface transparent,
 #db kaytbe3 cells nichan
 #blan it is better
+        self.bottom_banner.update(time=stop_watch.count())
         self.maze.draw()
 
 
