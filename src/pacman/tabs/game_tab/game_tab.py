@@ -125,7 +125,9 @@ class GameTab:
             self.cell_size,
             self.maze_grid,
             (255, 255, 255),
-            self.lives
+            self.lives,
+            self.level + 1,
+            data.level_max_time
         )
         self.bottom_banner = self.maze.bottom_banner
         self.pacman = Pacman(

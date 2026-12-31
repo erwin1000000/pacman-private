@@ -2,16 +2,18 @@ import pygame
 from src.pacman.models.directions import Directions # type: ignore
 from src.pacman.tabs.game_tab.cell.wall import WALL_THICKNESS_RATIO
 from src.pacman.tabs.game_tab.maze import MazeSurface
+from src.pacman.tabs.lose_tab import LoseTab
 from src.pacman.tabs.main_menu_tab import MainMenu
 from src.pacman.tabs.pause_tab import PauseTab
 from src.pacman.tabs.view_highscores_tab import ViewHighScores
 from src.pacman.tabs.instructions_tab import Instructions
 from src.pacman.tabs.game_tab.game_tab import GameTab
+from src.pacman.tabs.win_tab import WinTab
 from src.pacman.variables import stop_watch
 from src.pacman.variables.ghost import BlueGhost, PinkGhost, RedGhost, YellowGhost
 from src.pacman.variables.pacman import Pacman
 from src.pacman.variables.stop_watch import StopWatch
-from src.parse_validate_data.data_container import Data
+from src.parse_validate_data.data_container import Data, Level
 
 # Index of each tab in self.tabs, used by self.current_tab.
 MAIN_MENU_TAB = 0
@@ -95,9 +97,8 @@ class Game:
                     self.game_tab
                     )
             ]
-        self.i = -1
-        self.hold_color1 = None
-        self.hold_color2 = None
+        self.hold_color1 = (0, 0, 0)
+        self.hold_color2 = (0, 0, 0)
 
         self.stop_watch = StopWatch()
 
@@ -173,14 +174,14 @@ class Game:
                             self.current_tab = MAIN_MENU_TAB
                     elif self.current_tab == PAUSE_TAB:
                         tab = self.tabs[PAUSE_TAB]
-                        exit_button = tab.exit_button
+                        # exit_button = tab.exit_button
                         resume_button = tab.resume_button
                         main_menu_button = tab.main_menu_button
                         cheat_button = tab.cheate_button
-                        if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
-                            # exit_button.mouse_clicked = True
-                            self.current_tab = GAME_TAB
-                        elif resume_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                        # if exit_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
+                        #     # exit_button.mouse_clicked = True
+                        #     self.current_tab = GAME_TAB
+                        if resume_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             # resume_button.mouse_clicked = True
                             self.current_tab = GAME_TAB
                         elif main_menu_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
@@ -197,6 +198,7 @@ class Game:
                                     "Pause",
                                     (0, 0, 0, 200),
                                     self.game_tab)
+                            self.stop_watch = StopWatch()
                         elif cheat_button.mouse_is_inside(event.pos[0], event.pos[1], tab.x, tab.y):
                             tab.game_tab.cheat_mode = not (tab.game_tab.cheat_mode)
                             if tab.game_tab.cheat_mode:
@@ -235,8 +237,93 @@ class Game:
                         if self.stop_watch.init:
                             self.stop_watch.start()
                         self.current_tab = GAME_TAB
-                        
-            # if event.type == pygame.KEYDOWN:
+                elif self.current_tab == 5:
+                    tab = self.tabs[5]
+                    if len(tab.name) < 10:
+                        if event.key == pygame.K_a:
+                            tab.name += "A"
+                        elif event.key == pygame.K_b:
+                            tab.name += "B"
+                        elif event.key == pygame.K_c:
+                            tab.name += "C"
+                        elif event.key == pygame.K_d:
+                            tab.name += "D"
+                        elif event.key == pygame.K_e:
+                            tab.name += "E"
+                        elif event.key == pygame.K_f:
+                            tab.name += "F"
+                        elif event.key == pygame.K_g:
+                            tab.name += "G"
+                        elif event.key == pygame.K_h:
+                            tab.name += "H"
+                        elif event.key == pygame.K_i:
+                            tab.name += "I"
+                        elif event.key == pygame.K_j:
+                            tab.name += "J"
+                        elif event.key == pygame.K_k:
+                            tab.name += "K"
+                        elif event.key == pygame.K_l:
+                            tab.name += "L"
+                        elif event.key == pygame.K_m:
+                            tab.name += "M"
+                        elif event.key == pygame.K_n:
+                            tab.name += "N"
+                        elif event.key == pygame.K_o:
+                            tab.name += "O"
+                        elif event.key == pygame.K_p:
+                            tab.name += "P"
+                        elif event.key == pygame.K_q:
+                            tab.name += "Q"
+                        elif event.key == pygame.K_r:
+                            tab.name += "R"
+                        elif event.key == pygame.K_s:
+                            tab.name += "S"
+                        elif event.key == pygame.K_t:
+                            tab.name += "T"
+                        elif event.key == pygame.K_u:
+                            tab.name += "U"
+                        elif event.key == pygame.K_v:
+                            tab.name += "V"
+                        elif event.key == pygame.K_w:
+                            tab.name += "W"
+                        elif event.key == pygame.K_x:
+                            tab.name += "X"
+                        elif event.key == pygame.K_y:
+                            tab.name += "Y"
+                        elif event.key == pygame.K_z:
+                            tab.name += "Z"
+                        elif event.key == pygame.K_SPACE:
+                            tab.name += " "
+                        elif event.key == pygame.K_0:
+                            tab.name += "0"
+                        elif event.key == pygame.K_1:
+                            tab.name += "1"
+                        elif event.key == pygame.K_2:
+                            tab.name += "2"
+                        elif event.key == pygame.K_3:
+                            tab.name += "3"
+                        elif event.key == pygame.K_4:
+                            tab.name += "4"
+                        elif event.key == pygame.K_5:
+                            tab.name += "5"
+                        elif event.key == pygame.K_6:
+                            tab.name += "6"
+                        elif event.key == pygame.K_7:
+                            tab.name += "7"
+                        elif event.key == pygame.K_8:
+                            tab.name += "8"
+                        elif event.key == pygame.K_9:
+                            tab.name += "9"
+                    if len(tab.name) > 0:
+                        if event.key == pygame.K_BACKSPACE:
+                            tab.name = tab.name[:-1]
+                        elif event.key == pygame.K_RETURN:
+                            self.tabs.remove(tab)
+                            self.current_tab = 0
+
+
+
+    # if event.type == pygame.KEYDOWN:
             #     if self.current_tab == GAME_TAB:
             #         if event.key == pygame.K_SPACE:
             #             self.go = True
@@ -248,12 +335,11 @@ class Game:
 
     def draw(self) -> None:
         self.window_surface.fill((0, 0, 0))
-        if self.current_tab != self.i:
-            print(self.current_tab)
-            self.i = self.current_tab
         if self.current_tab == GAME_TAB:
             self.tabs[self.current_tab].draw(self.window_surface, self.stop_watch)
         elif self.current_tab == PAUSE_TAB:
+            self.tabs[self.current_tab].draw(self.window_surface, self.stop_watch)
+        elif self.current_tab == 5:
             self.tabs[self.current_tab].draw(self.window_surface, self.stop_watch)
         else:
             self.tabs[self.current_tab].draw(self.window_surface)
@@ -337,6 +423,13 @@ class Game:
                         not game_tab.eaten_paused : {not game_tab.eaten_paused }
                         game_tab.game_over: {game_tab.game_over}
                     """)
+                    self.tabs.append(LoseTab(self.window_width,
+                                             self.window_height,
+                                             "Game Over",
+                                             (0, 15, 133),
+                                             self.game_tab
+                                             )
+                                     )
                     self.game_tab = GameTab(
                             self.window_width,
                             self.window_height,
@@ -351,12 +444,33 @@ class Game:
                             self.game_tab)
 
                     ## kayred le main menu
-                    self.current_tab = 0
+                    self.current_tab = 5
 
                 if game_tab.level_won_pause:
                     reached_level = game_tab.level
                     if reached_level >= len(game_tab.levels):
-                        game_tab.game_over = True
+                        self.tabs.append(WinTab(self.window_width,
+                                                 self.window_height,
+                                                 "Victory",
+                                                 (0, 15, 133),
+                                                 self.game_tab
+                                                 )
+                                         )
+                        self.game_tab = GameTab(
+                                self.window_width,
+                                self.window_height,
+                                self.data
+                                )
+                        self.tabs[GAME_TAB] = self.game_tab
+                        self.tabs[PAUSE_TAB] = PauseTab(
+                                self.window_width,
+                                self.window_height,
+                                "Pause",
+                                (0, 0, 0, 200),
+                                self.game_tab)
+
+                        self.current_tab = 5
+                        # game_tab.game_over = True
                     else:
                         self.tabs[3].level_columns = self.tabs[3].levels[self.tabs[3].level].width
                         self.tabs[3].level_rows = self.tabs[3].levels[self.tabs[3].level].height
@@ -400,8 +514,20 @@ class Game:
                             self.tabs[3].cell_size,
                             self.tabs[3].maze_grid,
                             (255, 255, 255),
-                            self.tabs[3].lives
+                            self.tabs[3].lives,
+                            self.tabs[3].level + 1,
+                            self.data.level_max_time
                         )
+                        self.tabs[3].bottom_banner = self.tabs[3].maze.bottom_banner
+                        score = self.tabs[3].score
+                        lives = self.tabs[3].lives
+                        time = 0
+                        level = self.tabs[3].level + 1
+                        self.stop_watch = StopWatch()
+                        self.tabs[3].bottom_banner.update(score=score,
+                                                          lives=lives,
+                                                          time=time,
+                                                          level=level)
                         self.tabs[3].pacman = Pacman(
                             x = self.tabs[3].maze.get_center_playable_cell()[0],
                             y = self.tabs[3].maze.get_center_playable_cell()[1],

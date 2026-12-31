@@ -22,8 +22,7 @@ class Instructions(Tab):
         self.x = (window_width - self.tab_width) / 2
         self.y = (window_height - self.tab_height) / 3
         self.tab_surface = pygame.Surface(
-            (self.tab_width, self.tab_height), pygame.SRCALPHA
-        )
+            (self.tab_width, self.tab_height))
         self.content = Text(content, Path("./src/fonts/Pixel-Game.otf"))
         self.top_banner_height = self.tab_height / 35
         self.title_bar = Button(

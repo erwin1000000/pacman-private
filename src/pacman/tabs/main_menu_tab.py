@@ -88,3 +88,20 @@ class MainMenu(Tab):
         for button in self.buttons:
             button.draw(self.tab_surface)
         surface.blit(self.tab_surface, (self.x, self.y))
+
+    # def window_size_update(self, window_width, window_height):
+    #     super().window_size_update(window_width, window_height)
+    #     self.tab_width = self.window_width / 2
+    #     self.tab_height = window_height
+    #     self.tab_surface = pygame.Surface((self.tab_width, self.tab_height))
+    #     self.x = self.window_width / 4
+    #     self.y = 0
+    #     self.first_button_y = 2 * (self.tab_height / 5)
+    #     self.button_spacing = (self.tab_height / 20) + 10
+    #     for i, button in enumerate(self.buttons):
+    #         button.window_size_update(
+    #             self.tab_width / 2,
+    #             self.tab_height / 20,
+    #             self.tab_width / 4,
+    #             self.first_button_y + self.button_spacing * i
+    #         )

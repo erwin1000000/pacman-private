@@ -18,7 +18,9 @@ class MazeSurface:
         cell_size: float,
         maze_grid: list[list[int]],
         wall_color: tuple[int, int, int],
-        lives
+        lives,
+        level,
+        r_time
     ):
         self.width = width
         self.height = height
@@ -32,7 +34,8 @@ class MazeSurface:
         self.maze_grid = maze_grid
         self.wall_color = wall_color
         self.maze_cells = self.make_cells()
-        self.bottom_banner = BottomBanner(self.width, self.bottom_banner_height, MAZE_BACKGROUND_COLOR, lives)
+        self.bottom_banner = BottomBanner(self.width, self.bottom_banner_height, MAZE_BACKGROUND_COLOR,
+                                          lives, level, r_time)
 
 
     def get_cell(self, center: tuple[float, float], direction: Directions, speed: float) -> Cell | None:

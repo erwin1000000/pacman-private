@@ -1,5 +1,3 @@
-from this import s
-
 from src.pacman.tabs.game_tab.game_tab import GameTab
 from src.pacman.tabs.tab import Tab
 import pygame
@@ -41,18 +39,18 @@ class PauseTab(Tab):
         self.background_color = background_color
 
         self.game_tab = game_tab
-        self.exit_button = Button(
-            self.top_banner_height,
-            self.top_banner_height,
-            self.tab_width - (self.top_banner_height) + 1,
-            0,
-            "X",
-            (0, 0, 0),
-            None,
-            (255, 107, 107),
-            (255, 54, 54),
-            (255, 0, 0)
-        )
+        # self.exit_button = Button(
+        #     self.top_banner_height,
+        #     self.top_banner_height,
+        #     self.tab_width - (self.top_banner_height) + 1,
+        #     0,
+        #     "X",
+        #     (0, 0, 0),
+        #     None,
+        #     (255, 107, 107),
+        #     (255, 54, 54),
+        #     (255, 0, 0)
+        # )
         buttons_w = self.tab_width - (self.tab_width / 6)
         buttons_h = self.tab_height / 6
         buttons_x = (self.tab_width - buttons_w) / 2
@@ -95,7 +93,7 @@ class PauseTab(Tab):
                 (247, 86, 40)
                 )
         self.buttons = [
-                self.exit_button,
+                # self.exit_button,
                 self.resume_button,
                 self.cheate_button,
                 self.main_menu_button
@@ -108,4 +106,5 @@ class PauseTab(Tab):
         for botton in self.buttons:
             botton.draw(self.tab_surface)
         surface.blit(self.tab_surface, (self.x, self.y))
+
 
